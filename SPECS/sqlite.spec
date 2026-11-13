@@ -12,7 +12,7 @@
 Summary: Library that implements an embeddable SQL database engine
 Name: sqlite
 Version: %{rpmver}
-Release: 8.1%{?dist}
+Release: 9.1%{?dist}
 License: Public Domain
 URL: http://www.sqlite.org/
 
@@ -165,6 +165,8 @@ export CFLAGS="$RPM_OPT_FLAGS $RPM_LD_FLAGS -DSQLITE_ENABLE_COLUMN_METADATA=1 \
                -DSQLITE_ENABLE_UNLOCK_NOTIFY=1 -DSQLITE_ENABLE_DBSTAT_VTAB=1 \
                -DSQLITE_ENABLE_FTS3_PARENTHESIS=1 -DSQLITE_ENABLE_JSON1=1 \
                -DSQLITE_ENABLE_FTS4=1 \
+               -DSQLITE_ENABLE_SESSION \
+               -DSQLITE_ENABLE_PREUPDATE_HOOK \
                -Wall -fno-strict-aliasing"
 %configure %{!?with_tcl:--disable-tcl} \
            --enable-fts4 \
@@ -269,6 +271,10 @@ make test
 %endif
 
 %changelog
+* Fri Nov 13 2026 Andrew Jorgensen <ajorgens@ciq.com> - 3.34.1-9.1
+- Rebase onto 3.34.1-9, which enables the session extension (RHEL-89962)
+- Sorts above the LTS 9.2 build, so 9.2 to 9.6 upgrades replace it
+
 * Thu Sep 17 2026 Jason Rodriguez <jrodriguez@ciq.com> - 3.34.1-8.1
 - Fix CVE-2026-11824
 - Fix CVE-2026-11822 (co-fixed by the same upstream commit as CVE-2026-11824,
@@ -276,6 +282,10 @@ make test
 
 * Thu Jul 17 2025 Ales Nezbeda <anezbeda@redhat.com> - 3.34.1-8
 - Fixes CVE-2025-6965
+
+* Wed May 7 2025 Ales Nezbeda <anezbeda@redhat.com> - 3.34.1-8
+- Enabled sqlite-session feature
+- Resolves: RHEL-89962
 
 * Wed Jan 03 2024 Zuzana Miklankova <zmiklank@redhat.com> - 3.34.1-7
 - Fixes CVE-2023-7104
