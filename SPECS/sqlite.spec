@@ -12,7 +12,7 @@
 Summary: Library that implements an embeddable SQL database engine
 Name: sqlite
 Version: %{rpmver}
-Release: 9.1%{?dist}
+Release: 9.2%{?dist}
 License: Public Domain
 URL: http://www.sqlite.org/
 
@@ -39,6 +39,12 @@ Patch8: sqlite-3.34.1-CVE-2023-7104.patch
 Patch9: sqlite-3.34.1-CVE-2025-6965.patch
 # CVE-2026-11824 — upstream backport
 Patch10: sqlite-3.34.1-CVE-2026-11824.patch
+# CVE-2026-119373 - adapted from Rocky Linux: https://git.rockylinux.org/staging/src-rhel/rpms/sqlite/-/raw/c9/SOURCES/sqlite-3.34.1-CVE-2026-119373.patch (index lines regenerated for the target tree)
+Patch11: sqlite-3.34.1-CVE-2026-119373.patch
+# CVE-2026-119586 - adapted from Rocky Linux: https://git.rockylinux.org/staging/src-rhel/rpms/sqlite/-/raw/c9/SOURCES/sqlite-3.34.1-CVE-2026-119586.patch (relative to the source it omits 85 changed lines)
+Patch12: sqlite-3.34.1-CVE-2026-119586.patch
+# CVE-2026-119379 - verbatim from Rocky Linux: https://dl.rockylinux.org/pub/rocky/9/BaseOS/source/tree/Packages/s/sqlite-3.34.1-12.el9_9.src.rpm
+Patch13: sqlite-3.34.1-CVE-2026-119379.patch
 
 BuildRequires: make
 BuildRequires:  gcc
@@ -152,6 +158,9 @@ This package contains the analysis program for %{name}.
 %patch -P 8 -p1
 %patch -P 9 -p1
 %patch10 -p1
+%patch11 -p1
+%patch12 -p1
+%patch13 -p1
 
 # Remove backup-file
 rm -f %{name}-doc-%{docver}/sqlite.css~ || :
@@ -271,6 +280,11 @@ make test
 %endif
 
 %changelog
+* Mon Dec 07 2026 pmp <packager@ciq.com> - 3.34.1-9.2
+- Fix CVE-2026-119373
+- Fix CVE-2026-119586
+- Fix CVE-2026-119379
+
 * Fri Nov 13 2026 Andrew Jorgensen <ajorgens@ciq.com> - 3.34.1-9.1
 - Rebase onto 3.34.1-9, which enables the session extension (RHEL-89962)
 - Sorts above the LTS 9.2 build, so 9.2 to 9.6 upgrades replace it
