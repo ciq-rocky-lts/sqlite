@@ -10,7 +10,7 @@
 Summary: Library that implements an embeddable SQL database engine
 Name: sqlite
 Version: %{rpmver}
-Release: 20%{?dist}
+Release: 20.1%{?dist}
 License: Public Domain
 Group: Applications/Databases
 URL: http://www.sqlite.org/
@@ -106,6 +106,16 @@ Patch37: sqlite-3.26.0-CVE-2022-35737.patch
 Patch38: sqlite-3.26.0-CVE-2020-24736.patch
 Patch39: sqlite-3.34.1-CVE-2023-7104.patch
 Patch40: sqlite-3.34.1-CVE-2025-6965.patch
+# CVE-2026-119373, CVE-2026-11822, CVE-2026-11824 - adapted from github.com: https://github.com/sqlite/sqlite/commit/e1c9934f9f11a499029abb020ea715a08970da80.patch (relative to the source it omits 32 changed lines)
+Patch41: sqlite-3.26.0-CVE-2026-119373.patch
+# CVE-2026-11822, CVE-2026-11824 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/sqlite/-/raw/9c1b433840c5cd46672a5bab0fb9be4d450ca099/SOURCES/sqlite-3.26.0-CVE-2026-11822-CVE-2026-11824.patch
+Patch42: sqlite-3.26.0-CVE-2026-11822.patch
+# CVE-2026-119379
+Patch43: sqlite-3.26.0-CVE-2026-119379.patch
+# CVE-2026-119586
+Patch44: sqlite-3.26.0-CVE-2026-119586-dump.patch
+# CVE-2026-119586
+Patch45: sqlite-3.26.0-CVE-2026-119586.patch
 
 BuildRequires: ncurses-devel readline-devel glibc-devel
 BuildRequires: autoconf
@@ -241,6 +251,11 @@ This package contains the analysis program for %{name}.
 %patch -P 38 -p1
 %patch -P 39 -p1
 %patch -P 40 -p1
+%patch41 -p1
+%patch42 -p1
+%patch43 -p1
+%patch44 -p1
+%patch45 -p1
 
 
 # Remove backup-file
@@ -342,6 +357,12 @@ make test
 %endif
 
 %changelog
+* Sun Nov 15 2026 pmp <packager@ciq.com> - 3.26.0-20.1
+- Fix CVE-2026-119373
+- Fix CVE-2026-11822, CVE-2026-11824
+- Fix CVE-2026-119379
+- Fix CVE-2026-119586
+
 * Thu Jul 17 2025 Ales Nezbeda <anezbeda@redhat.com> - 3.26.0-20
 - Fixes CVE-2025-6965
 
