@@ -12,7 +12,7 @@
 Summary: Library that implements an embeddable SQL database engine
 Name: sqlite
 Version: %{rpmver}
-Release: 9.2%{?dist}
+Release: 9.3%{?dist}
 License: Public Domain
 URL: http://www.sqlite.org/
 
@@ -45,6 +45,10 @@ Patch11: sqlite-3.34.1-CVE-2026-119373.patch
 Patch12: sqlite-3.34.1-CVE-2026-119586.patch
 # CVE-2026-119379 - verbatim from Rocky Linux: https://dl.rockylinux.org/pub/rocky/9/BaseOS/source/tree/Packages/s/sqlite-3.34.1-12.el9_9.src.rpm
 Patch13: sqlite-3.34.1-CVE-2026-119379.patch
+# CVE-2026-154739 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/sqlite/-/raw/r9/SOURCES/sqlite-3.34.1-CVE-2026-154739.patch
+Patch14: sqlite-3.34.1-CVE-2026-154739.patch
+# CVE-2026-154740 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/sqlite/-/raw/r9/SOURCES/sqlite-3.34.1-CVE-2026-154740-CVE-2026-154742.patch
+Patch15: sqlite-3.34.1-CVE-2026-154740.patch
 
 BuildRequires: make
 BuildRequires:  gcc
@@ -161,6 +165,8 @@ This package contains the analysis program for %{name}.
 %patch11 -p1
 %patch12 -p1
 %patch13 -p1
+%patch -P 14 -p1
+%patch -P 15 -p1
 
 # Remove backup-file
 rm -f %{name}-doc-%{docver}/sqlite.css~ || :
@@ -280,6 +286,11 @@ make test
 %endif
 
 %changelog
+* Tue Dec 22 2026 pmp <packager@ciq.com> - 3.34.1-9.3
+- Fix CVE-2026-154739
+- Fix CVE-2026-154740
+- Fix CVE-2026-154742
+
 * Mon Dec 07 2026 pmp <packager@ciq.com> - 3.34.1-9.2
 - Fix CVE-2026-119373
 - Fix CVE-2026-119586
